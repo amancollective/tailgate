@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="theme-color" content="#4C1D95">
+<title>Tailgate</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="demo-bar" id="demo-bar" hidden>Demo with made-up jobs. Nothing is sent, and changes stay in this tab. <a href="../">About Tailgate</a></div>
+
+<section id="login" class="login" hidden>
+  <img src="../logo.svg" alt="Tailgate" width="160" height="51">
+  <form id="login-form">
+    <label>Password <input type="password" id="login-password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Sign in</button>
+    <p class="error" id="login-error" role="alert"></p>
+  </form>
+</section>
+
+<div id="shell" hidden>
+<header class="top">
+  <img src="../logo.svg" alt="Tailgate" class="logo" width="120" height="38">
+  <span class="biz" id="biz-name"></span>
+</header>
+
+<main id="main">
+  <!-- lists of invoices or quotes -->
+  <section id="view-list" class="view">
+    <div class="list-head"><h1 id="list-title">Invoices</h1><button class="btn primary" type="button" id="new-doc">New invoice</button></div>
+    <div class="owed" id="owed"></div>
+    <div class="chips" id="chips" role="group" aria-label="Show"></div>
+    <input type="search" id="search" placeholder="Search by name, job or number" aria-label="Search">
+    <ul class="docs" id="docs"></ul>
+    <p class="empty" id="docs-empty" hidden></p>
+  </section>
+
+  <!-- one quote or invoice -->
+  <section id="view-doc" class="view" hidden>
+    <div class="doc-top">
+      <button class="btn small" type="button" id="back">&larr; Back</button>
+      <span class="status" id="doc-status"></span>
+    </div>
+    <h1 id="doc-title">Invoice</h1>
+    <p class="hint" id="doc-sub"></p>
+    <div class="doc-actions" id="doc-actions"></div>
+    <form id="doc-form" class="doc-form">
+      <fieldset class="box">
+        <legend>Who it's for</legend>
+        <label>Name <input type="text" id="c-name" list="client-names" maxlength="120" autocomplete="off"></label>
+        <div class="two"><label>Mobile <input type="tel" id="c-phone" maxlength="40"></label><label>Email <input type="email" id="c-email" maxlength="200"></label></div>
+        <label>Address <textarea id="c-address" rows="2" maxlength="300"></textarea></label>
+      </fieldset>
+      <fieldset class="box">
+        <legend>The job</legend>
+        <label>Job <input type="text" id="d-title" maxlength="120" placeholder="Such as Patel kitchen"></label>
+        <label>Site address <span class="hint">if it's not the address above</span><textarea id="d-site" rows="2" maxlength="300"></textarea></label>
+        <div class="two"><label>Date <input type="date" id="d-issue"></label><label id="due-label">Due <input type="date" id="d-due"></label></div>
+      </fieldset>
+      <fieldset class="box">
+        <legend>Lines</legend>
+        <div class="saved" id="saved-items" aria-label="Tap to add a saved item"></div>
+        <div id="lines"></div>
+        <button class="btn small" type="button" id="add-line">Add a line</button>
+        <div class="two">
+          <label>Discount <input type="text" inputmode="decimal" id="d-discount" placeholder="0.00"></label>
+          <label><span id="tax-label">Tax</span> % <input type="text" inputmode="decimal" id="d-tax"></label>
+        </div>
+        <table class="sums" aria-live="polite"><tbody id="sums"></tbody></table>
+      </fieldset>
+      <fieldset class="box">
+        <legend>Notes for the customer</legend>
+        <textarea id="d-notes" rows="3" maxlength="2000" aria-label="Notes for the customer" placeholder="Such as what's included, or warranty"></textarea>
+      </fieldset>
+      <p class="error" id="doc-error" role="alert"></p>
+      <div class="sticky-save"><button class="btn primary wide" type="submit" id="save-doc">Save</button></div>
+    </form>
+    <div class="box" id="payments-box" hidden>
+      <h2>Payments</h2>
+      <ul class="payments" id="payments"></ul>
+    </div>
+  </section>
+
+  <!-- clients -->
+  <section id="view-clients" class="view" hidden>
+    <div class="list-head"><h1>Clients</h1><button class="btn primary" type="button" id="new-client">Add client</button></div>
+    <ul class="simple" id="clients"></ul>
+  </section>
+
+  <!-- saved items -->
+  <section id="view-items" class="view" hidden>
+    <div class="list-head"><h1>Saved items</h1><button class="btn primary" type="button" id="new-item">Add item</button></div>
+    <p class="hint">Your usual rates and parts. Tap one to add it to a quote or invoice.</p>
+    <ul class="simple" id="items"></ul>
+  </section>
+
+  <!-- settings -->
+  <section id="view-settings" class="view" hidden>
+    <h1>Settings</h1>
+    <form id="settings-form" class="settings">
+      <fieldset class="box"><legend>Your business</legend>
+        <label>Business name <input type="text" id="s-name" maxlength="120"></label>
+        <label>Address <textarea id="s-address" rows="2" maxlength="300"></textarea></label>
+        <div class="two"><label>Phone <input type="tel" id="s-phone" maxlength="40"></label><label>Email <input type="email" id="s-email" maxlength="200"></label></div>
+        <label>Tax or licence number <span class="hint">shown on every quote and invoice, if you add one</span><input type="text" id="s-taxno" maxlength="60" placeholder="Such as Lic. #12345"></label>
+      </fieldset>
+      <fieldset class="box"><legend>Money</legend>
+        <div class="two"><label>Currency <input type="text" id="s-currency" maxlength="3" placeholder="USD"></label><label>Number style <select id="s-locale"></select></label></div>
+        <div class="two"><label>Tax name <input type="text" id="s-taxlabel" maxlength="30" placeholder="Sales tax, VAT, GST"></label><label>Tax % <input type="text" inputmode="decimal" id="s-tax"></label></div>
+        <div class="two"><label>Invoices due after (days) <input type="number" id="s-terms" min="0" max="365"></label><label>Quotes valid for (days) <input type="number" id="s-quotedays" min="0" max="365"></label></div>
+        <div class="two"><label>Next invoice number <input type="number" id="s-nextinv" min="1"></label><label>Next quote number <input type="number" id="s-nextq" min="1"></label></div>
+      </fieldset>
+      <fieldset class="box"><legend>Getting paid</legend>
+        <label>How to pay you by bank <span class="hint">shown on invoices: bank name, account details</span><textarea id="s-pay" rows="3" maxlength="1000"></textarea></label>
+        <label>Stripe secret key <span class="hint">to take card payments into your own Stripe account</span><input type="password" id="s-stripe" autocomplete="off" placeholder="sk_live_..."></label>
+        <p class="hint" id="s-stripe-state"></p>
+        <label>Footer <span class="hint">such as thanks, or your terms</span><textarea id="s-footer" rows="2" maxlength="500"></textarea></label>
+      </fieldset>
+      <p class="msg" id="settings-msg" role="status"></p>
+      <div class="sticky-save"><button class="btn primary wide" type="submit">Save settings</button></div>
+    </form>
+    <div class="box">
+      <h2>For your accountant</h2>
+      <div class="two"><label>From <input type="date" id="x-from"></label><label>To <input type="date" id="x-to"></label></div>
+      <p><a class="btn" id="export" href="../api/export.csv">Download invoices (CSV)</a></p>
+    </div>
+    <p><button class="btn" type="button" id="sign-out">Sign out</button></p>
+  </section>
+</main>
+
+<nav class="bottom" aria-label="Sections">
+  <a href="#invoices" data-view="invoices">Invoices</a>
+  <a href="#quotes" data-view="quotes">Quotes</a>
+  <a href="#clients" data-view="clients">Clients</a>
+  <a href="#items" data-view="items">Items</a>
+  <a href="#settings" data-view="settings">Settings</a>
+</nav>
+</div>
+
+<datalist id="client-names"></datalist>
+
+<!-- a small sheet for sending, payments, clients and items -->
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <form method="dialog" class="sheet-head"><h2 id="sheet-title"></h2><button class="btn small" value="close">Close</button></form>
+  <div class="sheet-body" id="sheet-body"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="../shared/money.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

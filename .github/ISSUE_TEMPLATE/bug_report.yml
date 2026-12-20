@@ -1,0 +1,35 @@
+name: Something's broken
+description: Tailgate isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Quotes
+        - Invoices
+        - Totals and tax
+        - The customer's page
+        - Card payments
+        - Saved items
+        - Running it on a server
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Say what you did and what went wrong. If a total looks wrong, give the lines and tax rate (made-up names are fine). Never paste your Stripe key. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Render, Node 22 on a VPS, a PC in the office

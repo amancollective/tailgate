@@ -1,0 +1,25 @@
+@font-face { font-family: 'Rubik'; src: url('../fonts/rubik.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: 'Outfit'; src: url('../fonts/outfit.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('../fonts/geist-mono.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --bg: #F7F5FF; --bg2: #EFEBFC; --card: #FFFFFF; --line: #E3DCF7; --line2: #CBC0EE; --ink: #1E0B45; --body: #4A3C6E; --mute: #6B5E90; --acc: #4C1D95; --acc-h: #5B21B6; --green: #22C55E; --green-t: #15803D; --green-bg: #E8F9EE; --red: #B42318; --red-bg: #FEF3F2; --amber: #8A5A00; --amber-bg: #FFF6DB; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 'Rubik', system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+h1, h2, h3 { margin: 0 0 8px; line-height: 1.15; font-family: 'Outfit', system-ui, sans-serif; font-weight: 650; letter-spacing: -.02em; color: var(--ink); }
+h1 { font-size: 26px; } h2 { font-size: 20px; } h3 { font-size: 17px; }
+p { margin: 0 0 10px; }
+a { color: var(--acc-h); text-underline-offset: 3px; }
+.num, .amt { font-family: 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.btn { font: inherit; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line2); border-radius: 10px; padding: 10px 16px; min-height: 44px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn.primary { background: var(--acc); border-color: var(--acc); color: #fff; }
+.btn.primary:hover { background: var(--acc-h); }
+.btn.small { min-height: 34px; padding: 5px 12px; font-size: 14.5px; }
+.btn.danger { color: var(--red); }
+.btn:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--acc-h); outline-offset: 2px; }
+input, select, textarea { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line2); border-radius: 10px; padding: 10px 12px; width: 100%; min-height: 44px; }
+input[type=checkbox] { width: 22px; height: 22px; min-height: 0; accent-color: var(--acc); }
+input:focus, select:focus, textarea:focus { border-color: var(--acc); outline: none; box-shadow: 0 0 0 3px rgba(76,29,149,.18); }
+label { display: grid; gap: 5px; font-weight: 600; font-size: 14.5px; }
+.hint { font-weight: 400; color: var(--mute); font-size: 14px; }
+.error { color: var(--red); }
